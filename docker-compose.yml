@@ -1,0 +1,17 @@
+services:
+  clawbot:
+    build: .
+    container_name: clawbot
+    restart: unless-stopped
+    ports:
+      - "18789:18789"           # Gateway / RPC port
+    volumes:
+      - clawbot-config:/home/clawbot/.config/clawdbot   # Persist config across restarts
+      - ./workspace:/home/clawbot/workspace              # Shared workspace folder
+    env_file:
+      - .env                    # Load secrets from .env file (keep out of git!)
+    environment:
+      - NODE_ENV=production
+
+volumes:
+  clawbot-config:
